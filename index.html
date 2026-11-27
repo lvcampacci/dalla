@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#487297">
+<title>DALLA Contabilidade | Gestão e confiança</title>
+<meta name="description" content="DALLA Contabilidade. Soluções contábeis, fiscais e empresariais para sua empresa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#487297;
+  --cyan:#4fa8c9;
+  --dark:#18354c;
+  --text:#233d50;
+  --muted:#6c7e8b;
+  --light:#f3f8fb;
+  --white:#fff;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {font-family:'DM Sans',sans-serif;color:var(--text);overflow-x:hidden}
+a {text-decoration:none;color:inherit}
+.container {width:min(1120px,calc(100% - 44px));margin:auto}
+img {width:100%;display:block;object-fit:cover}
+
+/* HEADER */
+header {
+  position:absolute;top:0;left:0;width:100%;z-index:10;
+  padding:23px 0;color:white;transition:.3s;
+}
+header.scrolled {
+  position:fixed;padding:14px 0;
+  background:rgba(24,53,76,.96);backdrop-filter:blur(14px);
+}
+.nav {display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo {
+  display:flex;align-items:center;gap:10px;
+  font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;
+  letter-spacing:-1px;
+}
+.logo-mark {
+  width:39px;height:39px;border-radius:10px;
+  display:grid;place-items:center;background:var(--cyan);
+  color:white;font-size:21px;
+}
+.logo small {
+  display:block;font-size:8px;letter-spacing:3px;
+  font-weight:600;margin-top:3px;
+}
+.nav-links {display:flex;align-items:center;gap:29px;font-size:12px;font-weight:600}
+.nav-links a {color:rgba(255,255,255,.83);transition:.2s}
+.nav-links a:hover {color:var(--cyan)}
+.nav-button {
+  padding:12px 19px;border-radius:5px;background:var(--cyan);
+  color:white!important;font-weight:800;
+}
+.menu-toggle {display:none;background:none;border:0;color:white;font-size:27px}
+
+/* HERO */
+.hero {
+  min-height:660px;position:relative;display:flex;align-items:center;
+  background:var(--dark);color:white;overflow:hidden;
+}
+.hero-img {
+  position:absolute;inset:0;width:100%;height:100%;
+  object-position:center 45%;opacity:.52;
+  animation:zoom 16s ease-in-out infinite alternate;
+}
+@keyframes zoom {to {transform:scale(1.07)}}
+.hero::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(18,45,66,.97) 0%,rgba(18,45,66,.84) 48%,rgba(18,45,66,.18) 100%);
+}
+.hero-content {position:relative;z-index:2;padding-top:80px}
+.eyebrow {
+  display:flex;align-items:center;gap:10px;
+  color:#8bd3eb;text-transform:uppercase;
+  font-size:10px;letter-spacing:2.5px;font-weight:800;margin-bottom:22px;
+}
+.eyebrow:before {content:"";width:27px;height:2px;background:var(--cyan)}
+.hero h1 {
+  max-width:690px;font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,6vw,70px);line-height:1.07;
+  letter-spacing:-3px;margin-bottom:22px;font-weight:800;
+}
+.hero h1 span {color:#77c7e3}
+.hero p {
+  max-width:490px;font-size:14px;line-height:1.85;
+  color:rgba(255,255,255,.75);margin-bottom:30px;
+}
+.actions {display:flex;gap:12px;flex-wrap:wrap}
+.btn {
+  display:inline-flex;align-items:center;gap:12px;
+  padding:15px 21px;border-radius:5px;font-size:12px;font-weight:800;
+  transition:.3s;
+}
+.btn-main {background:var(--cyan);color:white}
+.btn-main:hover {background:white;color:var(--dark);transform:translateY(-3px)}
+.btn-ghost {border:1px solid rgba(255,255,255,.45);color:white}
+.btn-ghost:hover {border-color:var(--cyan);color:#8bd3eb}
+.hero-bottom {
+  display:flex;gap:35px;margin-top:48px;padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.2);max-width:540px;
+}
+.hero-bottom strong {display:block;color:#8bd3eb;font-size:18px;font-family:'Manrope'}
+.hero-bottom span {font-size:9px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1px}
+
+/* ABOUT */
+.about {padding:85px 0}
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-image {position:relative}
+.about-image img {height:410px;border-radius:10px}
+.about-image:after {
+  content:"";position:absolute;z-index:-1;right:-13px;bottom:-13px;
+  width:48%;height:48%;background:#d9edf5;border-radius:10px;
+}
+.about-label {
+  position:absolute;bottom:22px;left:-15px;
+  padding:16px 20px;background:var(--blue);color:white;border-radius:6px;
+}
+.about-label strong {display:block;font-family:'Manrope';font-size:21px}
+.about-label span {font-size:9px;letter-spacing:1px}
+.tag {
+  color:var(--cyan);font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:2.3px;margin-bottom:14px;
+}
+h2 {
+  font-family:'Manrope',sans-serif;font-size:clamp(30px,4vw,43px);
+  letter-spacing:-1.8px;line-height:1.15;margin-bottom:18px;
+}
+h2 span {color:var(--blue)}
+.description {font-size:13px;line-height:1.9;color:var(--muted);margin-bottom:20px}
+.points {display:grid;gap:13px;margin:25px 0}
+.point {display:flex;gap:11px;align-items:center;font-size:12px;font-weight:700}
+.point i {
+  font-style:normal;background:#e7f4f9;color:var(--blue);
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+
+/* SERVICES */
+.services {padding:80px 0;background:var(--light)}
+.heading {max-width:620px;margin-bottom:35px}
+.services-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service {
+  background:white;border:1px solid #e6eef3;border-radius:9px;
+  padding:25px 23px;transition:.3s;position:relative;overflow:hidden;
+}
+.service:hover {transform:translateY(-6px);box-shadow:0 18px 45px rgba(32,72,100,.1)}
+.service:after {
+  content:"";position:absolute;bottom:0;left:0;width:0;height:3px;
+  background:var(--cyan);transition:.3s;
+}
+.service:hover:after {width:100%}
+.service-icon {
+  width:43px;height:43px;border-radius:9px;background:#eaf5f9;
+  color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:20px;
+}
+.service h3 {font-family:'Manrope';font-size:15px;margin-bottom:9px}
+.service p {font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* BANNER */
+.banner {padding:80px 0;background:var(--dark);color:white}
+.banner-grid {display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.banner h2 {color:white}
+.banner .description {color:rgba(255,255,255,.68)}
+.banner-img {height:350px;position:relative}
+.banner-img img {height:100%;border-radius:9px}
+.banner-img:after {
+  content:"";position:absolute;inset:12px -12px -12px 12px;
+  border:1px solid var(--cyan);border-radius:9px;z-index:0;
+}
+.banner-img img {position:relative;z-index:1}
+.banner-list {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+.banner-list div {border-top:1px solid rgba(255,255,255,.2);padding-top:13px}
+.banner-list strong {display:block;color:#80cce5;font-size:12px;margin-bottom:5px}
+.banner-list span {font-size:10px;line-height:1.7;color:rgba(255,255,255,.65)}
+
+/* CTA */
+.cta-section {padding:75px 0}
+.cta {
+  border-radius:12px;padding:48px 52px;
+  background:linear-gradient(110deg,var(--blue),#315875);
+  color:white;display:flex;align-items:center;justify-content:space-between;gap:25px;
+  position:relative;overflow:hidden;
+}
+.cta:after {
+  content:"";position:absolute;width:250px;height:250px;
+  border:1px solid rgba(255,255,255,.18);border-radius:50%;
+  right:20%;top:-160px;box-shadow:0 0 0 40px rgba(255,255,255,.04);
+}
+.cta h2 {font-size:32px;max-width:540px;margin-bottom:10px}
+.cta p {font-size:12px;color:rgba(255,255,255,.75);line-height:1.7}
+.cta a {position:relative;z-index:1;background:white;color:var(--dark);flex-shrink:0}
+.cta a:hover {background:var(--cyan);color:white;transform:translateY(-3px)}
+
+/* FOOTER */
+footer {background:#142d40;color:white;padding:48px 0 22px}
+.footer-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:35px}
+.footer-about p {font-size:11px;color:rgba(255,255,255,.55);line-height:1.8;margin-top:16px;max-width:300px}
+.footer-col h4 {font-size:10px;color:#80cce5;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:17px}
+.footer-col a,.footer-col p {display:block;font-size:11px;color:rgba(255,255,255,.65);margin-bottom:12px}
+.footer-col a:hover {color:var(--cyan)}
+.copyright {
+  border-top:1px solid rgba(255,255,255,.13);padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;
+  color:rgba(255,255,255,.4);font-size:9px;
+}
+.whatsapp {
+  position:fixed;right:22px;bottom:22px;z-index:20;
+  width:53px;height:53px;border-radius:50%;background:#25d366;
+  color:white;display:grid;place-items:center;font-size:25px;
+  box-shadow:0 7px 25px rgba(0,0,0,.2);transition:.3s;
+}
+.whatsapp:hover {transform:translateY(-5px)}
+
+/* REVEAL */
+.reveal {opacity:0;transform:translateY(22px);transition:.75s ease}
+.reveal.visible {opacity:1;transform:translateY(0)}
+.d1 {transition-delay:.12s}
+.d2 {transition-delay:.24s}
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;position:absolute;top:70px;left:22px;right:22px;
+    padding:14px;background:#18354c;border-radius:8px;
+    flex-direction:column;align-items:stretch;gap:0;
+  }
+  .nav-links.open {display:flex}
+  .nav-links a {padding:13px}
+  .nav-button {text-align:center}
+  .menu-toggle {display:block}
+  .about-grid,.banner-grid {grid-template-columns:1fr;gap:42px}
+  .about-image {max-width:570px}
+  .services-grid {grid-template-columns:repeat(2,1fr)}
+  .banner-img {order:2}
+  .footer-grid {grid-template-columns:1fr 1fr}
+  .footer-about {grid-column:1/-1}
+}
+@media(max-width:560px) {
+  .container {width:calc(100% - 36px)}
+  .hero {min-height:680px}
+  .hero-img {object-position:62% center}
+  .hero:after {background:linear-gradient(90deg,rgba(18,45,66,.95),rgba(18,45,66,.68))}
+  .hero h1 {font-size:43px;letter-spacing:-2px}
+  .hero p {font-size:12px}
+  .hero-bottom {gap:18px}
+  .hero-bottom strong {font-size:15px}
+  .hero-bottom span {font-size:8px}
+  .about,.services,.banner {padding:65px 0}
+  .about-image img {height:320px}
+  .about-label {left:-5px}
+  .services-grid {grid-template-columns:1fr}
+  .banner-img {height:280px}
+  .cta-section {padding:55px 0}
+  .cta {padding:32px 25px;align-items:flex-start;flex-direction:column}
+  .cta h2 {font-size:28px}
+  .footer-grid {gap:30px 15px}
+  .copyright {flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important}
+  .reveal {opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark">D</span>
+      <span>DALLA<small>CONTABILIDADE</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">A Dalla</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#contato" class="nav-button">Entre em contato ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img class="hero-img"
+    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90"
+    alt="Ambiente corporativo moderno e iluminado">
+
+  <div class="container hero-content">
+    <div class="eyebrow">DALLA CONTABILIDADE</div>
+    <h1>Mais clareza para gerir. <span>Mais confiança para crescer.</span></h1>
+    <p>
+      Uma contabilidade que vai além das obrigações.
+      A Dalla conecta conhecimento, organização e orientação
+      para apoiar as decisões da sua empresa.
+    </p>
+
+    <div class="actions">
+      <a href="#contato" class="btn btn-main">Conheça a Dalla ↗</a>
+      <a href="#servicos" class="btn btn-ghost">Nossas soluções ↓</a>
+    </div>
+
+    <div class="hero-bottom">
+      <div><strong>Gestão</strong><span>Mais organizada</span></div>
+      <div><strong>Segurança</strong><span>Nas decisões</span></div>
+      <div><strong>Parceria</strong><span>No dia a dia</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=90"
+        alt="Escritório contemporâneo">
+      <div class="about-label">
+        <strong>Seu negócio.</strong>
+        <span>Nossa atenção aos detalhes.</span>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="tag">Conheça a Dalla</div>
+      <h2>Contabilidade com visão de <span>negócio.</span></h2>
+      <p class="description">
+        Sabemos que administrar uma empresa exige tempo, planejamento
+        e boas decisões. Por isso, nosso trabalho é simplificar as
+        rotinas contábeis e oferecer informações que ajudem você
+        a conduzir seu negócio com mais tranquilidade.
+      </p>
+      <div class="points">
+        <div class="point"><i>✓</i> Atendimento próximo e transparente</div>
+        <div class="point"><i>✓</i> Organização das rotinas empresariais</div>
+        <div class="point"><i>✓</i> Orientação para decisões mais seguras</div>
+      </div>
+      <a href="#contato" class="btn btn-main">Converse conosco ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="heading reveal">
+      <div class="tag">Nossas soluções</div>
+      <h2>O suporte que sua empresa <span>precisa.</span></h2>
+      <p class="description">
+        Serviços contábeis e empresariais para manter sua empresa
+        organizada e em dia com suas responsabilidades.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service reveal">
+        <div class="service-icon">▤</div>
+        <h3>Contabilidade</h3>
+        <p>Escrituração, demonstrações contábeis e acompanhamento dos resultados.</p>
+      </article>
+      <article class="service reveal d1">
+        <div class="service-icon">⌁</div>
+        <h3>Fiscal e Tributário</h3>
+        <p>Apuração de impostos, obrigações fiscais e orientação tributária.</p>
+      </article>
+      <article class="service reveal d2">
+        <div class="service-icon">♙</div>
+        <h3>Departamento Pessoal</h3>
+        <p>Folha de pagamento, admissões, rescisões e rotinas trabalhistas.</p>
+      </article>
+      <article class="service reveal">
+        <div class="service-icon">⌂</div>
+        <h3>Abertura de Empresas</h3>
+        <p>Orientação para formalização e enquadramento do seu negócio.</p>
+      </article>
+      <article class="service reveal d1">
+        <div class="service-icon">◎</div>
+        <h3>Regularização</h3>
+        <p>Identificação de pendências e suporte para regularização empresarial.</p>
+      </article>
+      <article class="service reveal d2">
+        <div class="service-icon">↗</div>
+        <h3>Consultoria</h3>
+        <p>Apoio na gestão e análise de informações para decisões empresariais.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="banner" id="diferenciais">
+  <div class="container banner-grid">
+    <div class="reveal">
+      <div class="tag">Nosso compromisso</div>
+      <h2>Uma parceria que entende a realidade da sua <span>empresa.</span></h2>
+      <p class="description">
+        Acreditamos em um atendimento construído com diálogo,
+        responsabilidade e atenção às necessidades de cada cliente.
+        É assim que transformamos contabilidade em parceria.
+      </p>
+      <div class="banner-list">
+        <div><strong>Proximidade</strong><span>Relacionamento acessível e presente.</span></div>
+        <div><strong>Transparência</strong><span>Informações claras e objetivas.</span></div>
+        <div><strong>Responsabilidade</strong><span>Cuidado com cada processo.</span></div>
+        <div><strong>Organização</strong><span>Rotinas acompanhadas de perto.</span></div>
+      </div>
+    </div>
+
+    <div class="banner-img reveal d1">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=90"
+        alt="Profissionais colaborando em reunião de trabalho">
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contato">
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <h2>Vamos conversar sobre o futuro da sua empresa?</h2>
+        <p>Entre em contato com a Dalla Contabilidade e conheça nossas soluções.</p>
+      </div>
+      <a href="#" class="btn whatsapp-link">Fale conosco ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#inicio" class="logo">
+          <span class="logo-mark">D</span>
+          <span>DALLA<small>CONTABILIDADE</small></span>
+        </a>
+        <p>Contabilidade, orientação e soluções para empresas que buscam uma gestão mais segura e organizada.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <a href="#sobre">A Dalla</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="#" class="whatsapp-link">WhatsApp</a>
+        <a href="mailto:contato@dallacontabilidade.com.br">E-mail</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year"></span> Dalla Contabilidade. Todos os direitos reservados.</span>
+      <span>Contabilidade com confiança e proximidade.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp whatsapp-link" aria-label="WhatsApp">✆</a>
+
+<script>
+// Informe o WhatsApp da Dalla com DDI + DDD + número.
+const WHATSAPP = "5500000000000";
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+  link.href = "https://wa.me/" + WHATSAPP;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const header = document.getElementById("header");
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navLinks");
+
+toggle.addEventListener("click", () => {
+  nav.classList.toggle("open");
+  toggle.textContent = nav.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
